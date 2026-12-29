@@ -1,0 +1,15 @@
+# ESPHome build files
+.esphome/
+build/
+
+# Local secrets
+secrets.yaml
+
+# IDE and OS files
+.DS_Store
+.vscode/
+.idea/
+
+# Temporary files
+*.log
+*.tmp
