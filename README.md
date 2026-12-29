@@ -4,6 +4,13 @@ ESPHome-based infrared controller for compatible Sanyo air conditioners using th
 
 > **Compatibility note:** only the model and remote listed above have been verified by the author. Other Sanyo models may use a different protocol or frame layout. Compatibility with them is not guaranteed.
 
+## Requirements
+
+- ESPHome **2026.11.2 or newer** (minimum tested version).
+- An ESP32-WROOM-32 development board.
+- Separate 38 kHz IR transmitter and receiver modules.
+- Home Assistant with the ESPHome integration.
+
 ## Features
 
 - Receive and decode the original remote's complete 152-bit state frames.
@@ -29,11 +36,17 @@ The tested controller is an ESP32-WROOM-32 development board (ESP32 Dev Module) 
 | VIN / 5 V | TX VCC | Transmitter supply |
 | 3V3 | RX VCC | Receiver supply |
 
-See [hardware](docs/hardware.md) and [wiring](docs/wiring.md) for details.
+### Wiring overview
+
+![Illustrative wiring overview](docs/wiring-overview.png)
+
+*Illustrative wiring diagram. Actual module layouts and pin labels may vary. Always verify the connections for your specific IR modules.*
+
+See [hardware](docs/hardware.md) and [wiring](docs/wiring.md) for further details.
 
 ## Installation
 
-1. Install ESPHome and add a new ESP32 device.
+1. Install ESPHome **2026.11.2 or newer** and add a new ESP32 device.
 2. Copy `esphome/sanyo-ac152.yaml` into the device configuration.
 3. Create a `secrets.yaml` next to the ESPHome configuration and define the secrets listed in [`secrets.yaml.example`](secrets.yaml.example).
 4. Change the ESPHome device name if required. Keep it unique on your network.
@@ -71,7 +84,8 @@ The project handles 19 data bytes (152 bits), least-significant bit first within
 - Original remote: RCS-4MHVPIS4EE
 - Protocol: SANYO_AC152, 152 bits / 19 bytes
 - Controller: ESP32-WROOM-32 / ESP32 Dev Module
-- Firmware framework: ESPHome with Arduino framework
+- ESPHome: **2026.11.2**
+- Firmware framework: Arduino framework
 - IR carrier: 38 kHz, 50% duty cycle
 
 ## Safety and limitations
